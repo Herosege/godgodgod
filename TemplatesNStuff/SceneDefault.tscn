@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://gcg3evgvx3pn"]
+[gd_scene format=3 uid="uid://gcg3evgvx3pn"]
 
 [ext_resource type="PackedScene" uid="uid://c4bj4xgj6l01p" path="res://Scenes/player.tscn" id="1_tj8kb"]
 [ext_resource type="PackedScene" uid="uid://dj6xpr0fo640s" path="res://Scenes/hud.tscn" id="2_sh4w0"]
@@ -8,20 +8,20 @@
 [ext_resource type="PackedScene" uid="uid://ceugmd2wja7lq" path="res://Scenes/camera_control.tscn" id="6_econq"]
 [ext_resource type="PackedScene" uid="uid://dae1op8r72gbi" path="res://Scenes/debug.tscn" id="7_sh4w0"]
 
-[node name="Bog" type="Node2D"]
+[node name="Bog" type="Node2D" unique_id=398592269]
 
-[node name="Player" parent="." instance=ExtResource("1_tj8kb")]
+[node name="Player" parent="." unique_id=1387139502 instance=ExtResource("1_tj8kb")]
 
-[node name="Hud" parent="." instance=ExtResource("2_sh4w0")]
+[node name="Hud" parent="." unique_id=131233521 instance=ExtResource("2_sh4w0")]
 
-[node name="Pause" parent="." instance=ExtResource("3_1emwa")]
+[node name="Pause" parent="." unique_id=664915336 instance=ExtResource("3_1emwa")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("4_qa7f6")]
+[node name="PauseMenu" parent="." unique_id=624854456 instance=ExtResource("4_qa7f6")]
 
-[node name="ViewportShader" parent="." instance=ExtResource("5_b8eby")]
+[node name="ViewportShader" parent="." unique_id=1201490310 instance=ExtResource("5_b8eby")]
 
-[node name="CameraControl" parent="." instance=ExtResource("6_econq")]
+[node name="CameraControl" parent="." unique_id=2077051596 instance=ExtResource("6_econq")]
 
-[node name="DEBUG" parent="." instance=ExtResource("7_sh4w0")]
+[node name="DEBUG" parent="." unique_id=1623981532 instance=ExtResource("7_sh4w0")]
 
-[node name="Camera2D" type="Camera2D" parent="." groups=["cam"]]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=339482989 groups=["cam"]]

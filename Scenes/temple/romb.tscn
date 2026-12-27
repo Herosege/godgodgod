@@ -152,7 +152,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("36_uxprs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 6.0
 }]

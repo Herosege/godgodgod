@@ -3529,7 +3529,7 @@ position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_n5d6f")
 
 [node name="Spike3" type="Area2D" parent="Stuff/Harm/Spikes" unique_id=1683797119 groups=["killplayer"]]
-position = Vector2(1959, 1065)
+position = Vector2(1959, 1062)
 rotation = 1.5707964
 metadata/_edit_group_ = true
 

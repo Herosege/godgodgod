@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cydymvelvpn0e"]
+[gd_scene format=3 uid="uid://cydymvelvpn0e"]
 
 [ext_resource type="Script" uid="uid://bu27rqil7013i" path="res://Code/Save.gd" id="1_o88w2"]
 [ext_resource type="Texture2D" uid="uid://bomrfswouk8d7" path="res://Assets/save1_1.png" id="2_fw5fr"]
@@ -37,35 +37,35 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_lkq8k")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[node name="Save" type="Area2D"]
+[node name="Save" type="Area2D" unique_id=1387794552]
 z_index = 1
 collision_layer = 0
 monitorable = false
 script = ExtResource("1_o88w2")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=381075591]
 z_index = -1
 texture = SubResource("GradientTexture2D_shwfb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=469626183]
 visible = false
 shape = SubResource("CircleShape2D_uehmx")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1962698968]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_8wtvq")
 autoplay = "default"
 frame_progress = 0.675572
 
-[node name="SaveSE" type="AudioStreamPlayer" parent="."]
+[node name="SaveSE" type="AudioStreamPlayer" parent="." unique_id=1153297712]
 stream = ExtResource("4_6l35c")
 
-[node name="SaveCD" type="Timer" parent="."]
+[node name="SaveCD" type="Timer" parent="." unique_id=1198795042]
 wait_time = 3.0
 one_shot = true
 

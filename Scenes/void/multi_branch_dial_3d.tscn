@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ceepcfb5tu7wd"]
+
+[ext_resource type="Script" uid="uid://54b2rvlhhtkv" path="res://Code/void/multi_branch_dial_3d.gd" id="1_5kbbg"]
+
+[node name="MultiBranchDial3d" type="Area3D" unique_id=195378654]
+script = ExtResource("1_5kbbg")

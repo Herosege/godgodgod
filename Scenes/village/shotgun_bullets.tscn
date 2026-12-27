@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://7ps4biqdyxwo"]
+[gd_scene format=3 uid="uid://7ps4biqdyxwo"]
 
 [ext_resource type="Script" uid="uid://ddu2v4g3owmuc" path="res://Code/village/shotgun_bullets.gd" id="1_6jgxl"]
 [ext_resource type="Texture2D" uid="uid://csdfsstcbr3yq" path="res://Assets/village/Shotgun1a.png" id="2_ed6rp"]
@@ -21,15 +21,15 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_gm8sr")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 16.0
 }]
 
-[node name="ShotgunBullets" type="Node2D" groups=["RESET"]]
+[node name="ShotgunBullets" type="Node2D" unique_id=850647712 groups=["RESET"]]
 script = ExtResource("1_6jgxl")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=672024443]
 sprite_frames = SubResource("SpriteFrames_8knp3")
 autoplay = "default"
 frame = 3

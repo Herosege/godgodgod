@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://cs6shg8k52pem"]
+[gd_scene format=3 uid="uid://cs6shg8k52pem"]
 
 [ext_resource type="Script" uid="uid://cewxc5jf5b1gs" path="res://Code/village/event_node.gd" id="1_7ifb1"]
 
-[node name="EventNode" type="Area2D"]
+[node name="EventNode" type="Area2D" unique_id=1833183788]
 script = ExtResource("1_7ifb1")

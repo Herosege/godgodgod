@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_3gvs5"]
 script = ExtResource("1_3gvs5")
 MStr = Array[String](["...Oh, good day to you.
-Are looking for something?", "Well, the expression on your face tells me you're full of sin and agony, so you're probably looking for the way to the temple, right?", "Unfortunately for you, when the horse attacked our village, it also broke the entrance to the temple and don't ask me how is that even possible.", "But do not worry, there is another way.
+Are looking for something?", "Well, the expression on your face tells me you're full of sin and agony, so you're probably looking for the way to the temple, right?", "Unfortunately for you, when the horse attacked our village, it also broke the entrance to the temple and don't ask me how is that even possible.", "But do not worry, there is an another way.
 Far to the east, there is the holy fountain, it shall grant you the passage.", "Though I saw some strange things floating above the ground on the path there, so maybe you should find another way down there."])
 metadata/_custom_type_script = "uid://chbub80dwb52e"
 

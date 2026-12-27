@@ -19,7 +19,9 @@ func _on_body_entered(body):
 		Globals.Rombs += 1
 		SignalBus.PlaySoundEffect.emit(Globals.SEID.RombGet)
 		SignalBus.SetHudMessage.emit("ROMB FOUND\n"+Message,1,5.0)
-		if STEvents.GetRombCAmnt() == STEvents.RombsGotten.size():
-			STEvents.Achievements[STEvents.ACHIEVEMENT.ALL_ROMBS].Achieved = true
+		if STEvents.GetRombCAmnt() >= STEvents.ROMB_AMNT[0]:
+			STEvents.Achievements[STEvents.ACHIEVEMENT.ROMBS_1].Achieved = true
+		if STEvents.GetRombCAmnt() >= STEvents.ROMB_AMNT[1]:
+			STEvents.Achievements[STEvents.ACHIEVEMENT.ROMBS_2].Achieved = true
 		Globals.SavePerma()
 		queue_free()

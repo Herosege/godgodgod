@@ -1,8 +1,6 @@
 extends CanvasLayer
 
-const SPEEDRUNTIMES = [60*20,60*13,60*8]
-const DEATH_AMNT = [100,20,0]
-const NUMTIMESBEATGAME = [1,2,30]
+
 
 func EndGame(EndType,NormalEnd:=true,ExState:=-1):
 	
@@ -31,27 +29,7 @@ func EndGame(EndType,NormalEnd:=true,ExState:=-1):
 	
 	###Achievements
 	
-	if Globals.SaveTime <= SPEEDRUNTIMES[0]:
-		STEvents.Achievements[STEvents.ACHIEVEMENT.SPEEDRUN_1].Achieved = true
-	if Globals.SaveTime <= SPEEDRUNTIMES[1]:
-		STEvents.Achievements[STEvents.ACHIEVEMENT.SPEEDRUN_2].Achieved = true
-	if Globals.SaveTime <= SPEEDRUNTIMES[2]:
-		STEvents.Achievements[STEvents.ACHIEVEMENT.SPEEDRUN_3].Achieved = true
-	
-	if Globals.NumDeaths <= DEATH_AMNT[0]:
-		STEvents.Achievements[STEvents.ACHIEVEMENT.LEAST_DEATH_1].Achieved = true
-	if Globals.NumDeaths <= DEATH_AMNT[1]:
-		STEvents.Achievements[STEvents.ACHIEVEMENT.LEAST_DEATH_2].Achieved = true
-	if Globals.NumDeaths <= DEATH_AMNT[2]:
-		STEvents.Achievements[STEvents.ACHIEVEMENT.LEAST_DEATH_3].Achieved = true
-	
-	if Globals.NumTimesBeatGame >= NUMTIMESBEATGAME[0]:
-		STEvents.Achievements[STEvents.ACHIEVEMENT.BEAT_THE_GAME_1].Achieved = true
-	if Globals.NumTimesBeatGame >= NUMTIMESBEATGAME[1]:
-		STEvents.Achievements[STEvents.ACHIEVEMENT.BEAT_THE_GAME_2].Achieved = true
-	if Globals.NumTimesBeatGame >= NUMTIMESBEATGAME[2]:
-		STEvents.Achievements[STEvents.ACHIEVEMENT.BEAT_THE_GAME_3].Achieved = true
-	
+	STEvents.UpdateAchievements()
 	###---
 	
 	if NormalEnd:

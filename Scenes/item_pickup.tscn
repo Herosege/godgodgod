@@ -1,4 +1,4 @@
-[gd_scene load_steps=265 format=3 uid="uid://d113vunma5ybr"]
+[gd_scene format=3 uid="uid://d113vunma5ybr"]
 
 [ext_resource type="Script" uid="uid://cd0xva4ajnoy2" path="res://Code/ItemPickup.gd" id="1_of6d6"]
 [ext_resource type="Texture2D" uid="uid://w6w86shgpfwy" path="res://Assets/WPup.png" id="2_2eupv"]
@@ -271,7 +271,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_axrbr")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 1.0
 }]
@@ -429,7 +429,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("52_ck6v2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Axe",
 "speed": 10.0
 }, {
@@ -581,7 +581,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("101_0t50m")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Bottle",
 "speed": 10.0
 }, {
@@ -736,7 +736,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("151_xv4lm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Milk",
 "speed": 10.0
 }, {
@@ -921,7 +921,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("211_8poel")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Shotgun",
 "speed": 10.0
 }, {
@@ -1076,26 +1076,26 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("261_23ich")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Water",
 "speed": 10.0
 }]
 
-[node name="ItemPickup" type="Node2D"]
+[node name="ItemPickup" type="Node2D" unique_id=635098557]
 script = ExtResource("1_of6d6")
 
-[node name="BgAnim" type="AnimatedSprite2D" parent="."]
+[node name="BgAnim" type="AnimatedSprite2D" parent="." unique_id=423880546]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_hsvil")
 autoplay = "default"
 frame_progress = 0.272352
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1815209493]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1871347048]
 shape = SubResource("CircleShape2D_7owok")
 
-[node name="ItemAnim" type="AnimatedSprite2D" parent="."]
+[node name="ItemAnim" type="AnimatedSprite2D" parent="." unique_id=672512446]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_sdl0s")
 animation = &"Water"

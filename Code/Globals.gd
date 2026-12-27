@@ -1,7 +1,7 @@
 extends Node
 
 const PATH_TO_PERMASAVE = "user://perma_v3.save"
-const PATH_TO_GAMESAVE = "user://dinomemories_v3.save"
+const PATH_TO_GAMESAVE = "user://dinomemories_v3_1.save"
 const PATH_TO_CONFSAVE = "user://config.conf"
 
 
@@ -105,7 +105,6 @@ enum SEID {RombGet}
 var InHouse := false
 
 func _ready():
-	
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	MVol = load_game(PATH_TO_CONFSAVE,"MusicVolume",MVol)
@@ -217,17 +216,20 @@ func TravelBack():
 	ResetMemoryGlobal(false)
 	TravelingBack = true
 
-func SavePerma():
+func SavePerma(Kill:=false):
 	
-	save_game(PATH_TO_PERMASAVE,{
-		"Endings":Endings,
-		"BGame":NumTimesBeatGame,
-		"BestTime":BestTime,
-		"LDeaths":LDeaths,
-		"ExStatesRecords":ExStatesRecords,
-		"RombsGotten":STEvents.RombsGotten,
-		"Achievements":STEvents.Achiev_complete
-	})
+	if not Kill:
+		save_game(PATH_TO_PERMASAVE,{
+			"Endings":Endings,
+			"BGame":NumTimesBeatGame,
+			"BestTime":BestTime,
+			"LDeaths":LDeaths,
+			"ExStatesRecords":ExStatesRecords,
+			"RombsGotten":STEvents.RombsGotten
+			#"Achievements":STEvents.Achiev_complete
+		})
+	else:
+		save_game(PATH_TO_PERMASAVE,null)
 
 func load_game(file,DataName,def):
 	if not FileAccess.file_exists(file):
@@ -274,14 +276,25 @@ func sec_to_time(in_sec):
 	return [(int(in_sec))%60,int(min)%60,int(hrs)]
 
 func LoadKeybinds():
+	if DefaultKeybindList.is_empty():
+		for i in InputArr.size():
+			var Action = InputMap.action_get_events(InputArr[i])
+			var TextTS = Action[0].as_text_physical_keycode()
+			
+			DefaultKeybindList[InputArr[i]] = []
+			DefaultKeybindList[InputArr[i]].append(Action[0].physical_keycode)
+			DefaultKeybindList[InputArr[i]].append(Action[0].as_text_physical_keycode())
+	
 	if KeybindList:
 		for key in KeybindList.keys():
 			if KeybindList[key][0] is not float:
-				break
+				KeybindList[key][0] = float(KeybindList[key][0])
 			InputMap.action_erase_events(key)
 			var NInp = InputEventKey.new()
 			NInp.physical_keycode = KeybindList[key][0]
 			InputMap.action_add_event(key,NInp)
+
+
 
 
 func GetParentWithMethod(NNode:Node,MethodName:String):
@@ -301,10 +314,28 @@ var MVol = 40.0
 var TimerOn := false
 
 var KeybindList = {}
+var DefaultKeybindList = {}
+
+var InputArr = [
+	"LeftInp",
+	"RightInp",
+	"JumpInp",
+	"AttackInp",
+	"ShotgunInp",
+	"ResetInp",
+	"SaveInp",
+	"Up",
+	"Down",
+	"RotLeft",
+	"RotRight",
+	"Slowdown"
+]
+
+func RestartTheGame():
+	OS.set_restart_on_exit(true)
+	get_tree().quit()
 
 func ResetMemoryGlobal(BackToIntro:=true):
-	#OS.set_restart_on_exit(true)
-	#get_tree().quit()
 	
 	TravelingBack = false
 	
@@ -343,6 +374,17 @@ func ResetMemoryGlobal(BackToIntro:=true):
 	STEvents.OneTimeJammers.clear()
 	
 	InHouse = false
+
+func ClearGlobalMemory():
+	Endings = [false,false,false,false]
+	NumTimesBeatGame = 0
+	BestTime = 0
+	LDeaths = -1
+	ExStatesRecords = [[0.0,-1,0]]
+	for i in STEvents.RombsGotten.size():
+		STEvents.RombsGotten[i] = false
+	for i in STEvents.Achievements.size():
+		STEvents.Achievements[i].Achieved = false
 
 func FindPlayer(node):
 	while node != null:

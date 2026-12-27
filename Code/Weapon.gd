@@ -33,7 +33,7 @@ func _ready():
 	AnimationTimer.connect("timeout",AnimTimerTimeout)
 
 func _process(delta):
-	if Input.is_action_just_pressed("AttackInp") and Globals.Items[Weapon][Axe] and $Cooldown.is_stopped():
+	if Input.is_action_just_pressed("AttackInp") and Globals.Items[Weapon][Axe] and $Cooldown.is_stopped() and not Globals.InHouse:
 		$AnimatedSprite2D.visible = true
 		Attack(Type)
 		AnimationTimer.start()

@@ -86,7 +86,7 @@ func HudSignShow(Text:String,OnBottom:=true):
 	ExBoxLabel.text = Text
 	$ExtraBox.visible = not Text.is_empty()
 	if OnBottom:
-		$ExtraBox.position.y = 300.0
+		$ExtraBox.position.y = 280.0
 	else:
 		$ExtraBox.position.y = 0.0
 

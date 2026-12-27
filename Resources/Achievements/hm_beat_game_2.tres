@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Achievement" format=3 uid="uid://cl1p3as2y30gf"]
+
+[ext_resource type="Texture2D" uid="uid://bwch7oe473bqe" path="res://Assets/Achievements/ach_hm_beatgame_mid.png" id="1_h1sdi"]
+[ext_resource type="Script" uid="uid://c4v387sglca2h" path="res://Code/temple/achievement.gd" id="2_cg0dl"]
+
+[resource]
+script = ExtResource("2_cg0dl")
+Name = "Reach an endpoint in the great rotting 15 times"
+Description = "The \"Great Curse\" is such a weird name, but I guess it kinda fits them. They were created by Hania to be the longest living conscious creature and to do so, they've been unable to move or interact with anything past being able to talk. Stuck in one place for all this time, being subjected to absolute solitude, for a very, very long time. I am not suprised that when they got the opportunity, they didn't even fight the rotting with the power they clearly got from that weird thing, but wholy accepted it, to maybe experience something new."
+AchImage = ExtResource("1_h1sdi")
+metadata/_custom_type_script = "uid://c4v387sglca2h"

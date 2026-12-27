@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Achievement" format=3 uid="uid://b7t6jv8j1qqg5"]
+
+[ext_resource type="Script" uid="uid://c4v387sglca2h" path="res://Code/temple/achievement.gd" id="1_lmakb"]
+[ext_resource type="Texture2D" uid="uid://clgcp0nlmsupo" path="res://Assets/Achievements/ach_hm_speedrun_2.png" id="1_og3pc"]
+
+[resource]
+script = ExtResource("1_lmakb")
+Name = "Beat the great rotting in under 7 minutes"
+Description = "Why do we even rot? We were created in the image of our gods, imperfect but still mostly similar, so does something like rotting happen to gods? From what I knew there were other gods from Hania, but what happened to all of them?
+Well, I think it doesn't really matter, for now all that's left to do is to rest, fall into a nice sleep. Goodnight."
+AchImage = ExtResource("1_og3pc")
+metadata/_custom_type_script = "uid://c4v387sglca2h"

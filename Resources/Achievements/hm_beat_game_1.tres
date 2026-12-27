@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Achievement" format=3 uid="uid://bi1iaopgtanlw"]
+
+[ext_resource type="Texture2D" uid="uid://b7ms7a1swolve" path="res://Assets/Achievements/ach_hm_beatgame_one.png" id="1_icsmq"]
+[ext_resource type="Script" uid="uid://c4v387sglca2h" path="res://Code/temple/achievement.gd" id="2_bwhb4"]
+
+[resource]
+script = ExtResource("2_bwhb4")
+Name = "Reach an endpoint in the great rotting"
+Description = "Our fate is a cruel one."
+AchImage = ExtResource("1_icsmq")
+metadata/_custom_type_script = "uid://c4v387sglca2h"

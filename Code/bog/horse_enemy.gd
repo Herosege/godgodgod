@@ -122,7 +122,8 @@ func Die():
 	velocity = Vector2.ZERO
 	
 	if Globals.CArea == Globals.Areas.Temple and not STEvents.EventArray[STEvents.Enums.SmallHorseKilled]:
-		SignalBus.SetHudMessage.emit("Congrats!\nYou killed a horse!",1,4.0)
+		SignalBus.SetHudMessage.emit("Congratulations!\nYou killed a horse!",1,4.0)
+		STEvents.EventArray[STEvents.Enums.SmallHorseKilled] = true
 	
 
 

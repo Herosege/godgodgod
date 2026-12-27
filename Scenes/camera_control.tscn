@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://ceugmd2wja7lq"]
+[gd_scene format=3 uid="uid://ceugmd2wja7lq"]
 
 [ext_resource type="Script" uid="uid://detoby11sqg00" path="res://Code/CameraControl.gd" id="1_hr0cj"]
 
-[node name="CameraControl" type="Node2D"]
+[node name="CameraControl" type="Node2D" unique_id=1646032471]
 script = ExtResource("1_hr0cj")

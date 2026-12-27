@@ -3,11 +3,12 @@
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
 uid="uid://bvwsex235q7at"
-valid=false
+path="res://.godot/imported/WindyJumping.ogg-6669879d4e924f77f4a7efed41a36a9b.oggvorbisstr"
 
 [deps]
 
 source_file="res://Assets/Sound/WindyJumping.ogg"
+dest_files=["res://.godot/imported/WindyJumping.ogg-6669879d4e924f77f4a7efed41a36a9b.oggvorbisstr"]
 
 [params]
 

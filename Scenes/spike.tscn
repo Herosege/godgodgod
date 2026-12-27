@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://e4u652bapnde"]
+[gd_scene format=3 uid="uid://e4u652bapnde"]
 
 [ext_resource type="Texture2D" uid="uid://cnaryqestn8jn" path="res://Assets/flower2_1.png" id="1_1aatu"]
 [ext_resource type="Script" uid="uid://dgbbdwkxhd10x" path="res://Code/spike.gd" id="1_vfvso"]
@@ -21,7 +21,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_h4k2u")
 }],
-"loop": true,
+"loop": 1,
 "name": &"BSpike",
 "speed": 5.0
 }, {
@@ -41,7 +41,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_hmdww")
 }],
-"loop": true,
+"loop": 1,
 "name": &"BridgeSpike",
 "speed": 5.0
 }, {
@@ -58,7 +58,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_j836w")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Flower",
 "speed": 10.0
 }, {
@@ -72,7 +72,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("8_wvmkf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Soul",
 "speed": 10.0
 }, {
@@ -89,7 +89,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_foh3o")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Spike",
 "speed": 10.0
 }]
@@ -97,18 +97,18 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pw0f4"]
 size = Vector2(8, 12)
 
-[node name="Spike" type="Area2D" groups=["RESET", "killplayer"]]
+[node name="Spike" type="Area2D" unique_id=745360099 groups=["RESET", "killplayer"]]
 collision_layer = 2
 input_pickable = false
 script = ExtResource("1_vfvso")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1506642276]
 position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_8ncys")
 animation = &"Flower"
 autoplay = "Flower"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=922844810]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_pw0f4")
 

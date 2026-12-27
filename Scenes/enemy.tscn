@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cb4bbsrw512mh"]
+[gd_scene format=3 uid="uid://cb4bbsrw512mh"]
 
 [ext_resource type="Texture2D" uid="uid://cu6c2rdlk3tu4" path="res://Assets/Enemy1.png" id="1_cqqdn"]
 [ext_resource type="Script" uid="uid://bwhi2kl5x2w8y" path="res://Code/enemy.gd" id="1_qw2px"]
@@ -21,7 +21,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_rdvbj")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 7.0
 }]
@@ -91,26 +91,24 @@ _data = {
 &"RESET": SubResource("Animation_iscdp")
 }
 
-[node name="Enemy" type="Node2D" groups=["RESET"]]
+[node name="Enemy" type="Node2D" unique_id=1293204205 groups=["RESET"]]
 script = ExtResource("1_qw2px")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1316605261]
 sprite_frames = SubResource("SpriteFrames_d3hua")
 autoplay = "default"
 frame_progress = 0.535744
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1388440500]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=904686866]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_eowqw")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_5nlll")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=894513761]
+libraries/ = SubResource("AnimationLibrary_5nlll")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1250576659]
 stream = ExtResource("5_0830c")
 bus = &"SoundEffect"
 

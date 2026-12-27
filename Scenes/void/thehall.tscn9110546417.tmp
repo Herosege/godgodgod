@@ -1,0 +1,323 @@
+[gd_scene format=3 uid="uid://bqcaeok1hr8bn"]
+
+[ext_resource type="Texture2D" uid="uid://dbe48ig1yuvq" path="res://Assets/circut2.png" id="1_jhn7v"]
+[ext_resource type="Script" uid="uid://b75upwuxbko4c" path="res://Code/void/thehall.gd" id="1_ovuld"]
+[ext_resource type="PackedScene" uid="uid://cl1ijgjre3leh" path="res://Scenes/void/player_3d.tscn" id="3_omis3"]
+[ext_resource type="PackedScene" uid="uid://dj6xpr0fo640s" path="res://Scenes/hud.tscn" id="5_omis3"]
+[ext_resource type="Texture2D" uid="uid://c31sf87uj2dak" path="res://Assets/someone.png" id="6_5u6x3"]
+[ext_resource type="Script" uid="uid://5r7yd7t56a6w" path="res://Code/void/cam_pivot.gd" id="6_f2mhv"]
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 1
+background_color = Color(1, 0.35200006, 0.19, 1)
+ambient_light_color = Color(1, 0.38333333, 0, 1)
+glow_enabled = true
+glow_bloom = 0.33
+fog_enabled = true
+fog_light_color = Color(1, 0.27933335, 0.060000002, 1)
+fog_light_energy = 2.0
+fog_density = 0.0002
+
+[sub_resource type="Shader" id="Shader_slfcv"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+#define BASE_SCALE 2000.0
+#define VORONOI_SCALE 0.55
+#define VORONOI_ROTATION PI * 2.0
+
+#include \"res://addons/voronoi_scatter/voronoi.gdshaderinc\"
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	VORONOI_INIT;
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = VORONOI_TEXTURE_SAMPLE(texture_albedo);
+	//vec4 albedo_tex = texture(texture_albedo,base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jhn7v"]
+render_priority = 0
+shader = SubResource("Shader_slfcv")
+shader_parameter/albedo = Color(1, 0.7213333, 0.62, 1)
+shader_parameter/texture_albedo = ExtResource("1_jhn7v")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+material = SubResource("ShaderMaterial_jhn7v")
+size = Vector2(5000, 5000)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_jhn7v"]
+data = PackedVector3Array(25000, 0, 25000, -25000, 0, 25000, 25000, 0, -25000, -25000, 0, 25000, -25000, 0, -25000, 25000, 0, -25000)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_q044t"]
+data = PackedVector3Array(25000, 0, 25000, -25000, 0, 25000, 25000, 0, -25000, -25000, 0, 25000, -25000, 0, -25000, 25000, 0, -25000)
+
+[sub_resource type="Animation" id="Animation_18dvv"]
+resource_name = "HallIntro"
+length = 7.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player3d/CamPivot/CamPivotAnim:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6.702827),
+"transitions": PackedFloat32Array(0.65975404, 1),
+"update": 0,
+"values": [Vector3(0, 450, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player3d/CamPivot/CamPivotAnim:rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.6666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 6.694816)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Player3d/CamPivot/CamPivotAnim:rotation:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 4.74522, 10.634153, 12.566371, -2.3128104, -0.7533798, 0, 0),
+"times": PackedFloat32Array(0, 6.694816)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Player3d/CamPivot/CamPivotAnim:rotation:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.6666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 6.694816)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/HallIntroText:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.7, 1.4376036, 3.226705, 4.027523),
+"transitions": PackedFloat32Array(2, 1, 0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_omis3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player3d/CamPivot/CamPivotAnim:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 450, 0)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player3d/CamPivot/CamPivotAnim:rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Player3d/CamPivot/CamPivotAnim:rotation:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Player3d/CamPivot/CamPivotAnim:rotation:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/HallIntroText:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_omis3"]
+_data = {
+&"HallIntro": SubResource("Animation_18dvv"),
+&"RESET": SubResource("Animation_omis3")
+}
+
+[sub_resource type="SystemFont" id="SystemFont_omis3"]
+font_names = PackedStringArray("Felix Titling")
+
+[sub_resource type="LabelSettings" id="LabelSettings_18dvv"]
+font = SubResource("SystemFont_omis3")
+font_size = 64
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
+[node name="THEHALL" type="Node3D" unique_id=1551400214]
+script = ExtResource("1_ovuld")
+metadata/_edit_lock_ = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=399821258]
+environment = SubResource("Environment_g4v7s")
+
+[node name="Sections" type="Node3D" parent="." unique_id=1692868697]
+
+[node name="UpDown" type="StaticBody3D" parent="Sections" unique_id=672093218]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Sections/UpDown" unique_id=66300376]
+mesh = SubResource("PlaneMesh_g4v7s")
+skeleton = NodePath("../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sections/UpDown" unique_id=794071182]
+shape = SubResource("ConcavePolygonShape3D_jhn7v")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Sections/UpDown" unique_id=2018396935]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 500, 0)
+mesh = SubResource("PlaneMesh_g4v7s")
+skeleton = NodePath("../../..")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Sections/UpDown" unique_id=1502963277]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 500, 0)
+shape = SubResource("ConcavePolygonShape3D_q044t")
+
+[node name="Player3d" parent="." unique_id=1459838558 instance=ExtResource("3_omis3")]
+TimePeak = null
+TimeFall = null
+JumpStr = null
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1043600039]
+libraries/ = SubResource("AnimationLibrary_omis3")
+autoplay = &"HallIntro"
+speed_scale = 10.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1402264884]
+
+[node name="HallIntroText" type="Label" parent="CanvasLayer" unique_id=2126685442]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -44.0
+offset_right = 150.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "THE HALL"
+label_settings = SubResource("LabelSettings_18dvv")
+
+[node name="HintTimer" type="Timer" parent="." unique_id=1815470848]
+wait_time = 3.0
+one_shot = true
+
+[node name="Hud" parent="." unique_id=946866656 instance=ExtResource("5_omis3")]
+
+[node name="Stuff" type="Node3D" parent="." unique_id=626573682]
+
+[node name="Onen" type="Node3D" parent="Stuff" unique_id=1172728194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -132.82672, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="Stuff/Onen" unique_id=14045679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2580459, 0)
+pixel_size = 0.08
+billboard = 2
+texture_filter = 0
+texture = ExtResource("6_5u6x3")
+
+[node name="CamPivot" type="Node3D" parent="." unique_id=296102045 groups=["CamPivot3d"]]
+script = ExtResource("6_f2mhv")
+
+[node name="CamPivotAnim" type="Node3D" parent="CamPivot" unique_id=145741617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 450, 0)
+
+[node name="CamPivotNoAnim" type="Node3D" parent="CamPivot/CamPivotAnim" unique_id=732337299]
+
+[node name="Camera3D" type="Camera3D" parent="CamPivot/CamPivotAnim/CamPivotNoAnim" unique_id=1712973571]
+transform = Transform3D(1, 0, -3.496911e-07, 0, 1, 0, 3.496911e-07, 0, 1, 0, 7.259, 15)
+far = 1250.0
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="HintTimer" to="." method="_on_hint_timer_timeout"]

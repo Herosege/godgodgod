@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://7tgwuihhi2vx"]
+[gd_scene format=3 uid="uid://7tgwuihhi2vx"]
 
 [ext_resource type="Script" uid="uid://77ojoexc7a8" path="res://Code/bog/boss_heart.gd" id="1_we10w"]
 [ext_resource type="Texture2D" uid="uid://qtr7qdymcux0" path="res://Assets/Bog/heart_boss.png" id="2_7lb76"]
@@ -13,7 +13,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_ysmti")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 2.5
 }]
@@ -21,19 +21,19 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ege33"]
 size = Vector2(32, 32)
 
-[node name="BossHeart" type="Node2D"]
+[node name="BossHeart" type="Node2D" unique_id=483887602]
 script = ExtResource("1_we10w")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1737000334]
 position = Vector2(3, 8)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_vp5kr")
 autoplay = "default"
 frame_progress = 0.14121637
 
-[node name="Heart" type="Area2D" parent="."]
+[node name="Heart" type="Area2D" parent="." unique_id=300191459]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart" unique_id=1472232177]
 position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_ege33")
 

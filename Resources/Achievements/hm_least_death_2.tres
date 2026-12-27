@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Achievement" format=3 uid="uid://c0a5y5t0pfrfg"]
+
+[ext_resource type="Script" uid="uid://c4v387sglca2h" path="res://Code/temple/achievement.gd" id="1_hs54j"]
+[ext_resource type="Texture2D" uid="uid://xxt6foxfh5lu" path="res://Assets/Achievements/ach_hm_deathrun_2.png" id="1_leccx"]
+
+[resource]
+script = ExtResource("1_hs54j")
+Name = "Beat the great rotting with 0 deaths"
+Description = "The Great Rotting is a being a kind of which I've never seen. They've rotten and became hostile, but strangely, they remained conscious and were able to think, it's probably because of the strange object they possesed. While they didn't seem that powerful, their presence seemed weirdly divine. "
+AchImage = ExtResource("1_leccx")
+metadata/_custom_type_script = "uid://c4v387sglca2h"

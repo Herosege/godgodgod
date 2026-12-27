@@ -25,7 +25,7 @@ var InAbsVoid := true :
 
 
 #left x,up y,right x,down y - In rooms 
-const AbsVoidBorders = Vector4(1,1,4,1)
+const AbsVoidBorders = Vector4(1,1,10,10)
 
 @onready var PNode = get_tree().get_first_node_in_group("player")
 

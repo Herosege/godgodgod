@@ -86,7 +86,6 @@ position = Vector2(173, 301)
 [node name="CameraControl" parent="." unique_id=534488880 instance=ExtResource("5_p8knj")]
 
 [node name="DEBUG" parent="." unique_id=664746277 instance=ExtResource("6_k8m5j")]
-visible = true
 
 [node name="ViewportShader" parent="." unique_id=1751985897 instance=ExtResource("7_sliux")]
 

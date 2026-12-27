@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="Achievement" format=3 uid="uid://d0fd2l7wi021p"]
 
+[ext_resource type="Texture2D" uid="uid://cu07fmk4rq2um" path="res://Assets/Achievements/ach_hm_deathrun_1.png" id="1_4dsc1"]
 [ext_resource type="Script" uid="uid://c4v387sglca2h" path="res://Code/temple/achievement.gd" id="1_w838s"]
 
 [resource]
 script = ExtResource("1_w838s")
-Name = "Beat the great rotting with 0 deaths"
-Description = "I mastered it all.
-Nothing can stop me now.
-I am god."
+Name = "Beat the great rotting with 66 or less deaths"
+Description = "Holy shit, I am good at this!"
+AchImage = ExtResource("1_4dsc1")
 metadata/_custom_type_script = "uid://c4v387sglca2h"

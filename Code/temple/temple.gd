@@ -58,10 +58,10 @@ func UpdateMusic():
 			MusicColl[i].playing = i == CPlaying
 
 func CheckMusic():
-	if (PNode.CRoomPos.y <=-3 and PNode.CRoomPos.x == 0) or (PNode.CRoomPos.y <=-7) and PNode.CRoomPos != Vector2(1,-8):
+	if ((PNode.CRoomPos.y <=-3 and PNode.CRoomPos.x == 0) or (PNode.CRoomPos.y <=-7) and PNode.CRoomPos != Vector2(1,-8)) and PNode.CRoomPos.y >= -9:
 		CPlaying = 3
 		return
-	if (PNode.CRoomPos.y > -2 and PNode.CRoomPos.y < 2) or (PNode.CRoomPos.y <=-5 and PNode.CRoomPos.x >= 2) or (PNode.CRoomPos.x >= 4):
+	if (PNode.CRoomPos.y > -2 and PNode.CRoomPos.y < 2) or (PNode.CRoomPos.y <=-5 and PNode.CRoomPos.x >= 2) or (PNode.CRoomPos.x >= 4) or PNode.CRoomPos.y < -9:
 		CPlaying = 2
 		return
 	if PNode.CRoomPos.y <= -2 and PNode.CRoomPos.x < 4 and PNode.CRoomPos != Vector2(1,-8):

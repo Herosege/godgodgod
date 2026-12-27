@@ -6,7 +6,8 @@
 [resource]
 script = ExtResource("1_w8at8")
 Name = "Beat the game with 0 deaths"
-Description = "The natural weight of death stopped having meaning to me, the pain stopped mattering and when I died, I just felt frustrated, nothing more.
-But achieving the perfection was an incredible moment, the feeling of all your work and suffering culminating in this exact moment."
+Description = "The death became such a distant concept to me, that feeling of being in any sort of danger is gone and I don't know how to feel about it.
+You could say the most important goal as a living being is avoiding death, but once that feeling of impending oblivion is gone, you may feel relief, but as the time goes on, you start to feel like your life is losing it's meaning. That permanence of death is what made life, life.
+Can I even stop existing at this point? Will I ever die?... "
 AchImage = ExtResource("1_fhej8")
 metadata/_custom_type_script = "uid://c4v387sglca2h"

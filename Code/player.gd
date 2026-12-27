@@ -85,6 +85,7 @@ func _physics_process(delta):
 	MoveDirection(delta)
 	
 	velocity.y = clamp(velocity.y,-MAX_Y_VELOCITY*20.0,MAX_Y_VELOCITY*GravMultiplier)
+	
 	move_and_slide()
 	
 	if Immortalix:
@@ -125,8 +126,8 @@ func _unhandled_input(event):
 		#print("bark")
 
 func MoveDirection(delta):
-	
 	var direction = Input.get_axis("LeftInp", "RightInp")
+	
 	
 	if direction:
 		LastDir = direction
@@ -144,12 +145,14 @@ func MoveDirection(delta):
 		VertSpeed = 50
 		if is_on_wall() and velocity.y>0:
 			velocity.y=GetGravity()*delta*2.0
+		#if is_on_wall() and velocity.y<=0:
+		#	velocity.y-=GetGravity()*delta*0.1
 	else:
 		VertSpeed = 200
 	
 	if direction:
 		MovementVel.x += direction * VertSpeed + AddVel.x / 10
-		$AnimatedSprite2D.scale.x = direction
+		$AnimatedSprite2D.scale.x = LastDir
 		$AnimatedSprite2D.animation = "walking" 
 	else:
 		$AnimatedSprite2D.animation = "standard"
@@ -174,7 +177,7 @@ func MoveDirection(delta):
 	#velocity.y += AdditVel.y
 	if AdditVel.y:
 		velocity.y = AdditVel.y
-	velocity.x = MovementVel.x + AdditVel.x
+	velocity.x = MovementVel.x + AdditVel.x 
 
 #Timers
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cuhp31gm5v1ae"]
+[gd_scene format=3 uid="uid://cuhp31gm5v1ae"]
 
 [ext_resource type="Script" uid="uid://kkbm4ti22y0g" path="res://Code/gate.gd" id="1_bgwwt"]
 [ext_resource type="Texture2D" uid="uid://df6yae4nd6csv" path="res://Assets/rings/0001.png" id="1_d7uem"]
@@ -24,7 +24,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_7htov")
 }],
-"loop": true,
+"loop": 1,
 "name": &"gate",
 "speed": 5.0
 }, {
@@ -32,7 +32,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_oecdy")
 }],
-"loop": true,
+"loop": 1,
 "name": &"gatetree",
 "speed": 5.0
 }, {
@@ -49,7 +49,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_d2l1r")
 }],
-"loop": true,
+"loop": 1,
 "name": &"noise",
 "speed": 10.0
 }, {
@@ -84,7 +84,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("10_b8ixy")
 }],
-"loop": true,
+"loop": 1,
 "name": &"rings",
 "speed": 10.0
 }]
@@ -92,15 +92,15 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j2v4b"]
 size = Vector2(64, 121)
 
-[node name="Gate" type="Area2D"]
+[node name="Gate" type="Area2D" unique_id=2144684153]
 script = ExtResource("1_bgwwt")
 GateType = 0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1316215288]
 sprite_frames = SubResource("SpriteFrames_tvg8o")
 animation = &"gatetree"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1592589699]
 shape = SubResource("RectangleShape2D_j2v4b")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

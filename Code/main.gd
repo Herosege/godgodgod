@@ -13,6 +13,7 @@ var CPlaying = 0
 var EndGame = false
 
 func _ready():
+	$Layer3.visible = false
 	$BloodParticles2.emitting = true
 	$BloodParticles2.visible = false
 	
@@ -137,6 +138,11 @@ func _on_rot_pillarkill_animation_finished(anim_name: StringName) -> void:
 		$Npcs/henryk2.visible = false
 
 func UnrotCurse():
+	$Music4.pitch_scale = 0.2
+	
+	$Layer2.collision_enabled = false
+	$Layer3.collision_enabled = true
+	
 	$dadoor.position = Vector2(8304,96)
 	$Npcs/henryk2/Label.text = ""
 	$Npcs/henryk2/AnimatedSprite2D.stop()
@@ -147,18 +153,43 @@ func UnrotCurse():
 	$CursePillar.queue_free()
 	$EndStuff/TileMapLayer2.queue_free()
 	$EndStuff/TileMapLayer3.position = Vector2.ZERO
-	$EndStuff/TextureRect2.visible = true
-	$EndStuff/TextureRect3.visible = true
-	$EndStuff/TextureRect4.visible = true
-	$EndStuff/TextureRect5.visible = true
-	$EndStuff/TextureRect6.visible = true
-	$EndStuff/TextureRect7.visible = true
+	$Layer2.visible = false
+	$Layer3.visible = true
 	$EndStuff/TextureRectG.visible = true
-	for i in range(1,$Enemies.get_children().size()):
+	$dadoor/TileMapLayer.modulate = Color.hex(0x3d3d3dff)
+	
+	$Saves/Save7.queue_free()
+	$Saves/Save8.queue_free()
+	$Saves/Save9.queue_free()
+	
+	$Background/Bridge/TextureRect16.modulate = Color.hex(0x636363ff)
+	$Background/Bridge/TextureRect19.modulate = Color.hex(0x636363ff)
+	$Background/Bridge/TextureRect20.modulate = Color.hex(0x636363ff)
+	$Background/Bridge/TextureRect21.modulate = Color.hex(0x636363ff)
+	$Background/Bridge/TextureRect22.modulate = Color.hex(0x636363ff)
+	$Spikes.modulate = Color.hex(0x636363ff)
+	$Spikes2.modulate = Color.hex(0x636363ff)
+	$SpikeR80.modulate = Color.hex(0x636363ff)
+	$SpikeR81.modulate = Color.hex(0x636363ff)
+	
+	if $Stuff/Romb4:
+		$Stuff/Romb4.position.y = 80
+	
+	var FromToEnems = 0
+	
+	for i in range(0,FromToEnems):
+		$Enemies.get_child(i).modulate = Color.hex(0x636363ff)
+		$Enemies.get_child(i).get_node("AnimatedSprite2D").speed_scale = 0.25
+	
+	$Enemies/Enemy13.position = Vector2(8270,430)
+	
+	
+	for i in range(FromToEnems,$Enemies.get_children().size()):
 		$Enemies.get_child(i).queue_free()
 	$Visual/stuff/Sprite2D.modulate = Color.BLACK
 	$Visual/stuff/Sprite2D2.modulate = Color.BLACK
-	$SpikeAreas/Area2D/CollisionShape2D6.set_deferred("position",Vector2(6166,0))
+	$Background/Bridge/TextureRect15.modulate = Color.BLACK
+	#$SpikeAreas/Area2D/CollisionShape2D6.set_deferred("position",Vector2(6166,0))
 
 func _on_bgtimer_timeout():
 	$CanvasLayer/ColorRect.color = Color.AQUA

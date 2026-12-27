@@ -244,7 +244,6 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Keybinds" type="Control" parent="." unique_id=465180611]
-visible = false
 z_index = 5
 layout_mode = 1
 anchors_preset = 15
@@ -269,7 +268,6 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = 1.0
-offset_bottom = 77.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 20
@@ -277,182 +275,300 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Keybinds/Panel/MarginContainer" unique_id=1184157344]
+[node name="VBoxContainer" type="VBoxContainer" parent="Keybinds/Panel/MarginContainer" unique_id=1883419831]
 layout_mode = 2
 
-[node name="ExitBtn" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=756266284]
-custom_minimum_size = Vector2(80, 40)
+[node name="Buttons" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=549689889 groups=["Buttons"]]
 layout_mode = 2
-size_flags_horizontal = 8
+
+[node name="RTD" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/Buttons" unique_id=75664076]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 2
+theme = SubResource("Theme_fe37x")
+text = "RESET KEYBINDS "
+
+[node name="ExitBtn" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/Buttons" unique_id=1531473871]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 10
 theme = SubResource("Theme_fe37x")
 text = "exit"
 
-[node name="Container" type="Container" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=1039445156]
-custom_minimum_size = Vector2(0, 20)
+[node name="MarginContainer" type="MarginContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=949441557]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 20
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=1716166353]
+[node name="ScrollContainer" type="ScrollContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer" unique_id=367187751]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/scrollbar_h_separation = 10
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer" unique_id=1184157344]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MainControlsSep" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=862946035]
+layout_mode = 2
+text = "- MAIN:
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1716166353]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=285570169]
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=285570169]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "left: "
 
-[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1725173044]
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1725173044]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ACTIONNAME"
 
-[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1844165493]
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1844165493]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_fe37x")
 text = "rebind"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=1685233100]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1685233100]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1434620262]
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=1434620262]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "right:"
 
-[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=664381406]
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=664381406]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ACTIONNAME"
 
-[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=208296094]
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=208296094]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_fe37x")
 text = "rebind"
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=1395237674]
+[node name="HBoxContainer3" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1395237674]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1093245967]
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer3" unique_id=1093245967]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "jump: "
 
-[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=2084608801]
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer3" unique_id=2084608801]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ACTIONNAME"
 
-[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=945577567]
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer3" unique_id=945577567]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_fe37x")
 text = "rebind"
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=1846706704]
+[node name="HBoxContainer4" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1846706704]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=77494038]
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer4" unique_id=77494038]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "axe: "
 
-[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=2053531205]
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer4" unique_id=2053531205]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ACTIONNAME"
 
-[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=175529700]
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer4" unique_id=175529700]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_fe37x")
 text = "rebind"
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=1672394442]
+[node name="HBoxContainer5" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1672394442]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1505763741]
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer5" unique_id=1505763741]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "shotgun: "
 
-[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=73335651]
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer5" unique_id=73335651]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ACTIONNAME"
 
-[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1248385669]
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer5" unique_id=1248385669]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_fe37x")
 text = "rebind"
 
-[node name="HBoxContainer6" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=1926601894]
+[node name="HBoxContainer7" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1693190782]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=1835557781]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "slowdown: "
-
-[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=1709150559]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "ACTIONNAME"
-
-[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=1071873873]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-theme = SubResource("Theme_fe37x")
-text = "rebind"
-
-[node name="HBoxContainer7" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=1693190782]
-layout_mode = 2
-theme_override_constants/separation = 40
-
-[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer7" unique_id=2003404202]
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer7" unique_id=2003404202]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "reset:"
 
-[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer7" unique_id=894937910]
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer7" unique_id=894937910]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ACTIONNAME"
 
-[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer7" unique_id=589379057]
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer7" unique_id=589379057]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_fe37x")
 text = "rebind"
 
-[node name="HBoxContainer8" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer" unique_id=302008257]
+[node name="HBoxContainer8" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=302008257]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer8" unique_id=2091415417]
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer8" unique_id=2091415417]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "save:"
 
-[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer8" unique_id=1879643374]
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer8" unique_id=1879643374]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ACTIONNAME"
 
-[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/HBoxContainer8" unique_id=645129444]
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer8" unique_id=645129444]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_fe37x")
+text = "rebind"
+
+[node name="MiscControlsSep" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=135795956]
+layout_mode = 2
+text = "
+- MISC:
+"
+
+[node name="HBoxContainer9" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=936693280]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer9" unique_id=909600442]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "up:"
+
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer9" unique_id=1406533925]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ACTIONNAME"
+
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer9" unique_id=587990813]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_fe37x")
+text = "rebind"
+
+[node name="HBoxContainer10" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1058812145]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer10" unique_id=2070128418]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "down:"
+
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer10" unique_id=1113428641]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ACTIONNAME"
+
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer10" unique_id=1148640516]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_fe37x")
+text = "rebind"
+
+[node name="HBoxContainer11" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=436592816]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer11" unique_id=439070700]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "rot l:"
+
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer11" unique_id=918556637]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ACTIONNAME"
+
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer11" unique_id=822781145]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_fe37x")
+text = "rebind"
+
+[node name="HBoxContainer12" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=810963899]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer12" unique_id=1531831779]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "rot r:"
+
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer12" unique_id=590118128]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ACTIONNAME"
+
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer12" unique_id=628264202]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_fe37x")
+text = "rebind"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=131808718]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer6" unique_id=147593372]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "milk slow: "
+
+[node name="Label2" type="Label" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer6" unique_id=854076447]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ACTIONNAME"
+
+[node name="Button" type="Button" parent="Keybinds/Panel/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer6" unique_id=1549032466]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -464,4 +580,5 @@ text = "rebind"
 [connection signal="toggled" from="Settings/MarginContainer/VBoxContainer/HBoxContainer/CheckBox" to="." method="_on_check_box_toggled"]
 [connection signal="pressed" from="Settings/MarginContainer/VBoxContainer/Keybinds" to="." method="_on_keybinds_pressed"]
 [connection signal="pressed" from="Settings/ExitButton" to="." method="_on_exit_button_pressed"]
-[connection signal="pressed" from="Keybinds/Panel/MarginContainer/VBoxContainer/ExitBtn" to="Keybinds" method="_on_exit_btn_pressed"]
+[connection signal="pressed" from="Keybinds/Panel/MarginContainer/VBoxContainer/Buttons/RTD" to="Keybinds" method="_on_rtd_pressed"]
+[connection signal="pressed" from="Keybinds/Panel/MarginContainer/VBoxContainer/Buttons/ExitBtn" to="Keybinds" method="_on_exit_btn_pressed"]

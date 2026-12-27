@@ -43,7 +43,7 @@ func _ready():
 func _process(delta):
 	if !$Cooldown.is_stopped():
 		SignalBus.emit_signal("ShotgunTimerHudUpdate",$Cooldown.time_left,$Cooldown.wait_time)
-	if Input.is_action_just_pressed("ShotgunInp") and Globals.Items[Weapon][Shotgun] and $Cooldown.is_stopped() and (!Jammed or (Jammed and OneTimeAmmo)):
+	if Input.is_action_just_pressed("ShotgunInp") and Globals.Items[Weapon][Shotgun] and $Cooldown.is_stopped() and (!Jammed or (Jammed and OneTimeAmmo)) and not Globals.InHouse:
 		OneTimeAmmo = false
 		$AnimatedSprite2D.visible = true
 		$Cooldown.start(Weapons[Type][Cd])

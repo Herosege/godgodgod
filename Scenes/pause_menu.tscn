@@ -62,6 +62,7 @@ texture = ExtResource("1_fqt82")
 metadata/_edit_lock_ = true
 
 [node name="ExitButton" type="TextureButton" parent="." unique_id=2140565657]
+visible = false
 z_index = 11
 anchors_preset = -1
 anchor_left = 0.312
@@ -180,8 +181,7 @@ layout_mode = 2
 tooltip_text = "Woda święcona
 (Click to activate)
 It has a taste that you hate.
-Use it to teleport to the temple.
-Saves your game when you teleport."
+Use it to teleport to the temple."
 focus_mode = 0
 theme = SubResource("Theme_q7fiq")
 texture_normal = ExtResource("11_taale")

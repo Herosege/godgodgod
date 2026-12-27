@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cl1ijgjre3leh"]
+
+[ext_resource type="Script" uid="uid://bhh5ksnnjbf51" path="res://Code/void/player_3d.gd" id="1_tlnhm"]
+[ext_resource type="Texture2D" uid="uid://b67hblyynrg5w" path="res://Assets/player.png" id="2_ambrs"]
+[ext_resource type="Texture2D" uid="uid://c0liv5y7ot5yv" path="res://Assets/player1.png" id="3_grmea"]
+[ext_resource type="Texture2D" uid="uid://ba6qbo4vjbp6r" path="res://Assets/player2.png" id="4_5w0jy"]
+[ext_resource type="AudioStream" uid="uid://bht4xdi2x151c" path="res://Assets/Sound/jumpSE.ogg" id="5_ambrs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1f80h"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ambrs")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_grmea")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5w0jy")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 10.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[node name="Player3d" type="CharacterBody3D" unique_id=1459838558 groups=["player3d"]]
+script = ExtResource("1_tlnhm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=375095243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_1f80h")
+
+[node name="PSprite" type="AnimatedSprite3D" parent="." unique_id=1621216809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+pixel_size = 0.05
+billboard = 2
+texture_filter = 5
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+
+[node name="Timers" type="Node" parent="." unique_id=399625670]
+
+[node name="CoyoteTimer" type="Timer" parent="Timers" unique_id=734489127]
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="BufferTimer" type="Timer" parent="Timers" unique_id=752131059]
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="ReduceGravityTimer" type="Timer" parent="Timers" unique_id=625585234]
+process_callback = 0
+wait_time = 0.6
+one_shot = true
+
+[node name="JumpSE" type="AudioStreamPlayer" parent="." unique_id=782031399]
+stream = ExtResource("5_ambrs")
+volume_db = -8.0
+pitch_scale = 1.1
+bus = &"SoundEffect"
+
+[node name="PlayerArea" type="Area3D" parent="." unique_id=1268129074]
+transform = Transform3D(1, 0, -3.496911e-07, 0, 1, 0, 3.496911e-07, 0, 1, 0, 457.259, 15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerArea" unique_id=525049742]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[connection signal="timeout" from="Timers/CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
+[connection signal="timeout" from="Timers/BufferTimer" to="." method="_on_buffer_timer_timeout"]
+[connection signal="timeout" from="Timers/ReduceGravityTimer" to="." method="_on_reduce_gravity_timer_timeout"]

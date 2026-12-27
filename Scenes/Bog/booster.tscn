@@ -6,12 +6,12 @@ radius = 19.026299
 [sub_resource type="SpriteFrames" id="SpriteFrames_4k481"]
 animations = [{
 "frames": [],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 1.5
 }, {
 "frames": [],
-"loop": true,
+"loop": 1,
 "name": &"not_avi",
 "speed": 5.0
 }]
